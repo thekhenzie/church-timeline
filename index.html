@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Church Paperwork Timeline</title>
+<meta name="claude:search" content="A countdown timeline of the church paperwork for a Catholic wedding, from booking to the wedding day. A dusty-blue band marks deadlines, banns Sundays and the Lent season to scale, and a dated checklist below can be ticked off as each step is done. Also a wedding requirements schedule, pre-Cana planner or marriage paperwork tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Mulish:wght@400;600;700&display=swap">
+<style>
+/* VOICE occasion, calm and formal: a couple's wedding paperwork, so few hues and air
+   IDEA a parish wedding folder: the reservation slip with its dated checklist, tied with the wedding's dusty-blue ribbon
+   PICTURE a true-scale band from Dec to Feb, with deadlines, banns Sundays, Lent in violet, today and the wedding day
+   COLOUR white ground, midnight navy ink #1d2b45, dusty blue band, champagne gold for the wedding, liturgical violet for Lent
+   TYPE Cormorant (display, like an invitation) + Mulish (text)
+   LAYOUT title and days-to-go across the top, band full width beneath; on a phone the band turns vertical, then the dated list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1626);--ink:light-dark(#1d2b45,#e9edf4);--soft:light-dark(#55627a,#a9b4c6);--blue:light-dark(#9db4c9,#3d5873);--blue2:light-dark(#dbe5ee,#1b2a3f);--gold:light-dark(#b08d57,#d9bb84);--champ:light-dark(#f4ecdd,#2a2618);--lent:light-dark(#6d5291,#a58bd0);--lentbg:light-dark(rgba(109,82,145,.22),rgba(165,139,208,.25));--line:light-dark(#d9dee6,#2a3550);--red:light-dark(#9b2c2c,#f0a0a0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mulish,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Cormorant,Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.top p{margin:8px 0 0;color:var(--soft);max-width:60ch}
+.count{text-align:right}
+.count b{display:block;font:700 clamp(48px,7vw,76px)/1 Cormorant,Georgia,serif;color:var(--gold)}
+.count span{color:var(--soft);white-space:nowrap}
+.ribbon{background:var(--blue2);padding-top:clamp(20px,3vw,36px);padding-bottom:clamp(20px,3vw,36px)}
+.tl{position:relative;height:240px;margin:0 8px}
+.bar{position:absolute;left:0;right:0;top:50%;height:22px;margin-top:-11px;background:var(--blue);border-radius:11px;overflow:hidden}
+.lent{position:absolute;top:0;bottom:0;right:0;background:var(--lentbg);border-left:2px solid var(--lent)}
+.mo{position:absolute;top:50%;transform:translate(4px,-50%);font-size:13px;font-weight:700;color:light-dark(#1d2b45,#e9edf4);opacity:.75;white-space:nowrap}
+.mk{position:absolute;left:var(--p);top:50%;width:0;height:0}
+.dot{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.mk.dl .dot{border-radius:2px;transform:rotate(45deg);background:var(--ink)}
+.mk.sun .dot{left:-4px;top:-4px;width:8px;height:8px;border:0;background:var(--ink)}
+.mk.today .dot{background:var(--bg);border-color:var(--red)}
+.mk.wed .dot{left:-11px;top:-11px;width:22px;height:22px;border:4px solid var(--gold);background:var(--champ)}
+.lab{position:absolute;width:9em;font-size:13px;line-height:1.3;transform:translateX(-50%);text-align:center}
+.lab b{display:block;font-size:14px}
+.lab.up{bottom:22px}
+.lab.dn{top:22px}
+.lab.up2{bottom:74px}
+.lab.end{transform:none;right:-6px;text-align:right}
+.lab.st{transform:none;left:-6px;text-align:left}
+.mk.today .lab b{color:var(--red)}
+.mk.lentm .lab b{color:var(--lent)}
+.mk.wed .lab b{color:var(--gold);font-family:Cormorant,Georgia,serif;font-size:20px}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px;font-size:13px;color:var(--soft)}
+.key i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;background:var(--ink)}
+.key .k1{transform:rotate(45deg)}
+.key .k2{border-radius:50%;width:8px;height:8px}
+.key .k3{background:var(--lentbg);border:2px solid var(--lent)}
+.key .k4{border-radius:50%;background:var(--champ);border:2px solid var(--gold)}
+.prog{display:flex;align-items:center;gap:14px;margin:0 0 18px;flex-wrap:wrap}
+.meter{flex:1 1 220px;height:10px;background:var(--blue2);border-radius:5px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.prog span{font-size:14px;color:var(--soft);white-space:nowrap}
+.phase{display:grid;grid-template-columns:minmax(9em,max-content) minmax(0,1fr);gap:4px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.when{font:600 24px/1.1 Cormorant,Georgia,serif;white-space:nowrap}
+.when small{display:block;font:600 13px/1.4 Mulish,sans-serif;color:var(--soft);margin-top:4px;white-space:normal}
+.phase.past .when{color:var(--soft)}
+.phase.hard .when{color:var(--ink)}
+.phase.big .when{color:var(--gold);font-size:30px}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.items li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.items input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--gold);cursor:pointer}
+.items label{cursor:pointer}
+.items .t{font-weight:700}
+.items .d{display:block;color:var(--soft);font-size:15px}
+.items li.done .t{text-decoration:line-through;text-decoration-color:var(--gold);color:var(--soft)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:9px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.tag.h{background:var(--ink);color:var(--bg)}
+.tag.a{background:var(--champ);color:light-dark(#6b532c,#e6cf9e);border:1px solid var(--gold)}
+.tag.ok{background:var(--blue2);color:var(--ink)}
+.note{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:6px;padding:8px 14px;min-height:44px;cursor:pointer}
+.reset:hover{border-color:var(--ink);color:var(--ink)}
+.reset:focus-visible,.items input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:600px){
+.count{text-align:left}
+.tl{height:560px;margin:0 0 0 64px}
+.bar{left:50%;right:auto;top:0;bottom:0;width:18px;height:auto;margin:0 0 0 -9px}
+.lent{left:0;right:0;top:auto;bottom:0;border-left:0;border-top:2px solid var(--lent)}
+.bar{overflow:visible;border-radius:9px}
+.mo{left:auto!important;right:26px;transform:translateY(-2px);opacity:1}
+.mk{left:50%;top:var(--p)}
+.lab{width:auto;transform:translateY(-50%);text-align:left;white-space:nowrap}
+.lab.up,.lab.up2,.lab.dn,.lab.end,.lab.st{bottom:auto;top:0;right:auto;left:20px;text-align:left;transform:translateY(-50%)}
+.mk.lentm .lab{left:auto;right:20px;text-align:right}
+.mk.wed .lab{left:22px}
+.phase{grid-template-columns:minmax(0,1fr);padding:18px 0}
+}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1>Church paperwork timeline</h1>
+      <p>Khen &amp; Tine · Our Lady of the Abandoned, Marikina · Friday 26 February 2027, 2:00 PM. Every deadline is worked back from the parish handouts.</p>
+    </div>
+    <div class="count"><b id="days">79</b><span id="dayslab">days to the wedding</span></div>
+  </div>
+</header>
+
+<section class="band ribbon" aria-label="Timeline at true scale">
+  <div class="wrap">
+    <div class="tl" id="tl">
+      <div class="bar" id="bar"></div>
+    </div>
+    <div class="key">
+      <span><i class="k1"></i>Parish deadline</span>
+      <span><i class="k2"></i>Banns Sunday</span>
+      <span><i class="k3"></i>Lent (from Ash Wednesday)</span>
+      <span><i class="k4"></i>Wedding day</span>
+    </div>
+  </div>
+</section>
+
+<main class="band">
+  <div class="wrap">
+    <div class="prog">
+      <div class="meter"><i id="meter"></i></div>
+      <span id="progtxt">0 of 0 done</span>
+      <button class="reset" id="reset" type="button">Clear ticks</button>
+    </div>
+    <div id="list"></div>
+    <p class="note">Parish office: (02) 646-1781 · 0917 624 0037, JP Rizal St., Sta. Elena, Marikina. Only Khen or Tine can transact there (coordinators aren't allowed). The marriage license steps come from Marikina's 2022 Citizen's Charter, so fees may have changed since then. Ticks are saved in this browser only.</p>
+  </div>
+</main>
+
+<script>
+{
+const D=(m,d)=>new Date(m===12?2026:2027,m-1,d);
+const START=D(12,1),END=D(2,28),WED=D(2,26);
+const DAY=864e5;
+const pct=d=>Math.max(0,Math.min(100,(d-START)/(END-START)*100));
+const today=new Date();today.setHours(0,0,0,0);
+
+const marks=[
+  {d:D(12,26),k:'dl',s:'dn',t:'Forms due',x:'Sat 26 Dec'},
+  {d:D(1,10),k:'sun'},{d:D(1,17),k:'sun',s:'up',t:'Banns',x:'10 · 17 · 24 Jan'},{d:D(1,24),k:'sun'},
+  {d:D(1,26),k:'dl',s:'dn',t:'Interview by',x:'Tue 26 Jan'},
+  {d:D(2,12),k:'dl',s:'dn',t:'All docs due',x:'Fri 12 Feb'},
+  {d:D(2,26),k:'wed',s:'up end',t:'Wedding',x:'Fri 26 Feb, 2 PM'}
+];
+if(today>=START&&today<=END)marks.unshift({d:today,k:'today',s:'up st',t:'Today',x:today.toLocaleDateString('en-GB',{day:'numeric',month:'short'})});
+
+const tl=document.getElementById('tl'),bar=document.getElementById('bar');
+bar.insertAdjacentHTML('beforeend','<div class="lent" style="left:'+pct(D(2,10))+'%"></div>'+
+  [[D(12,1),'Dec'],[D(1,1),'Jan'],[D(2,1),'Feb']].map(([d,n])=>'<span class="mo" style="left:'+pct(d)+'%">'+n+'</span>').join(''));
+/* on a phone the bar is vertical: Lent and month labels move from left to top */
+const lentRule=document.createElement('style');
+lentRule.textContent='@media(max-width:600px){.lent{left:0!important;top:'+pct(D(2,10))+'%!important}'+
+  '.mo:nth-of-type(1){top:'+pct(D(12,1))+'%}.mo:nth-of-type(2){top:'+pct(D(1,1))+'%}.mo:nth-of-type(3){top:'+pct(D(2,1))+'%}}';
+document.head.appendChild(lentRule);
+
+marks.push({d:D(2,10),k:'lentm',s:'up2',t:'Lent begins',x:'Ash Wed 10 Feb'});
+tl.insertAdjacentHTML('beforeend',marks.map(m=>'<div class="mk '+m.k+'" style="--p:'+pct(m.d)+'%">'+
+  (m.k==='lentm'?'':'<span class="dot"></span>')+
+  (m.t?'<div class="lab '+m.s+'"><b>'+m.t+'</b>'+m.x+'</div>':'')+'</div>').join(''));
+
+const days=Math.round((WED-today)/DAY);
+document.getElementById('days').textContent=days>0?days:(days===0?'Today':'Married');
+document.getElementById('dayslab').textContent=days>0?(days===1?'day to the wedding':'days to the wedding'):(days===0?'the wedding day':'congratulations');
+
+const phases=[
+  {when:'Booked',sub:'Done',end:D(12,9),items:[
+    {id:'book',t:'Date reserved: Fri 26 Feb 2027, 2:00 PM',d:'₱1,000 down payment made with the parish.',tag:['ok','Done'],done:true}]},
+  {when:'By 19 Dec',sub:'This week or next · Christmas closures',end:D(12,19),items:[
+    {id:'office',t:'Go to the parish office together',d:'Fill in the canonical forms. Hard deadline Sat 26 Dec (2 months before).',tag:['h','Deadline 26 Dec']},
+    {id:'bannsform',t:'Pick up two banns forms',d:'One for Khen, one for Tine, for your home parishes.'},
+    {id:'dates',t:'Get dates for the interview, seminars and confession',d:'Catechetical seminar 8 AM–12 NN, Pre-Cana 8 AM–5 PM, confession 5 PM. Missing one without notice can cancel the wedding.'},
+    {id:'askfull',t:'Ask when the full balance is due',d:'The form has a Full Payment line but no date.',tag:['a','Ask parish']},
+    {id:'asklent',t:'Ask about Lent',d:'26 Feb is a Friday of Lent: how moderate must the flowers be, and is meat allowed at the reception (abstinence dispensation)?',tag:['a','Ask parish']},
+    {id:'bapt',t:'Request new Baptismal + Confirmation certificates',d:'From the church where each of you was baptised/confirmed, marked "For Marriage Purposes Only". Allow 1–3 weeks, longer if it is out of town.'},
+    {id:'psa',t:'Order PSA birth certificates + CENOMAR, plus a cedula',d:'For both of you. Online delivery (PSA Serbilis) takes several working days and is slower over Christmas; a walk-in at a PSA outlet with an online appointment is cheaper. The church and the license both need them. Get your cedula from the City Treasurer or your barangay.'},
+    {id:'photo',t:'2×2 ID photos, at least 3 copies each',d:'2 for the church and 1 for the marriage license. Taken within 6 months of the wedding.'}]},
+  {when:'Early – late Jan',sub:'Marriage license · about 11 days',end:D(1,29),items:[
+    {id:'lic',t:'Apply for the marriage license (both of you, in person)',d:'Marikina City Civil Registry, Window 1 (if either of you lives in Marikina; otherwise your own city). Bring the filled-in application form in black ink, a valid ID, PSA birth certificate, PSA CENOMAR, cedula and one 2×2 photo each. Pay ₱100 form + ₱300 license at the Treasurer. You get a claim stub (release in about 11 days) and a referral to the ₱150 pre-marriage counseling at the City Health Office. Valid 120 days.'},
+    {id:'pmc',t:'Attend pre-marriage counseling, then claim the license',d:'Both attend. Bring a photocopy of the certificate on your pick-up date; either one of you can claim it. Aim to have the license by late January.'}]},
+  {when:'By Fri 8 Jan',sub:'Banns forms out',end:D(1,8),items:[
+    {id:'bannsdrop',t:'Drop the banns forms at your home parishes',d:'The parish covering where each of you lives now. Bring an ID and a baptismal copy just in case; there\'s usually a small fee.'}]},
+  {when:'Sun 10 · 17 · 24 Jan',sub:'Three Sundays in a row',end:D(1,24),items:[
+    {id:'banns',t:'Banns announced in both parishes',d:'Read at Mass or posted on the bulletin board.'}]},
+  {when:'By Tue 26 Jan',sub:'1 month before',end:D(1,26),hard:true,items:[
+    {id:'canon',t:'Canonical interview, 9:00 AM',d:'Both of you, at Our Lady of the Abandoned.',tag:['h','Deadline']}]},
+  {when:'25 – 30 Jan',sub:'After the 3rd Sunday',end:D(1,30),items:[
+    {id:'bannscert',t:'Collect the banns certificates + permission',d:'Signed and sealed by each home parish.'}]},
+  {when:'January',sub:'Alongside the paperwork',end:D(1,31),items:[
+    {id:'seminars',t:'Catechetical seminar, Pre-Cana seminar, confession',d:'On the dates the parish gives you.'},
+    {id:'sponsors',t:'Final sponsors list with addresses',d:'Maximum of 8 pairs.'},
+    {id:'dress',t:'Tell guests the dress code',d:'No plunging or backless dresses; men no sando, slippers or torn jeans. Anyone in breach is not let into the church. Add it to the invitation site FAQ.'},
+    {id:'brief',t:'Brief your suppliers on the church rules',d:'Photographers stay 3 m away; liturgical songs only during the Mass; no aisle carpet; no petal, rice or coin tossing inside; moderate Lenten flowers.'},
+    {id:'kids',t:'Check the bearers and flower girls are 5 or older',d:'Ring, coin and Bible bearers and flower girls.'}]},
+  {when:'Fri 5 Feb',sub:'Your own buffer',end:D(2,5),items:[
+    {id:'folder',t:'Everything in one folder, checked against the form',d:'A week of slack before the parish deadline.'}]},
+  {when:'Wed 10 Feb',sub:'Ash Wednesday',end:D(2,10),items:[
+    {id:'lentstart',t:'Lent begins',d:'Decorations from here on follow the parish\'s Lenten guidance.'}]},
+  {when:'By Fri 12 Feb',sub:'2 weeks before',end:D(2,12),hard:true,items:[
+    {id:'submit',t:'Submit all requirements to the parish',d:'Missing anything means cancellation or postponement.',tag:['h','Deadline']}]},
+  {when:'Fri 26 Feb',sub:'2:00 PM by the church clock',end:D(2,26),big:true,items:[
+    {id:'wedding',t:'The wedding',d:'It starts exactly on schedule. Guests were asked to arrive 30 minutes early.'}]}
+];
+
+const KEY='ktChurchTimeline.v1';
+let ticks={};
+try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ticks={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
+const isDone=it=>it.done||!!ticks[it.id];
+
+const list=document.getElementById('list');
+const render=()=>{
+  list.innerHTML=phases.map(p=>{
+    const cls=['phase',p.end<today?'past':'',p.hard?'hard':'',p.big?'big':''].join(' ');
+    return '<section class="'+cls+'"><div class="when">'+p.when+'<small>'+p.sub+'</small></div><ul class="items">'+
+      p.items.map(it=>'<li class="'+(isDone(it)?'done':'')+'"><input type="checkbox" id="c-'+it.id+'" data-id="'+it.id+'"'+
+        (isDone(it)?' checked':'')+(it.done?' disabled':'')+'><label for="c-'+it.id+'"><span class="t">'+it.t+'</span>'+
+        (it.tag?'<span class="tag '+it.tag[0]+'">'+it.tag[1]+'</span>':'')+'<span class="d">'+it.d+'</span></label></li>').join('')+
+      '</ul></section>';
+  }).join('');
+  const all=phases.flatMap(p=>p.items),n=all.filter(isDone).length;
+  document.getElementById('meter').style.width=(n/all.length*100)+'%';
+  document.getElementById('progtxt').textContent=n+' of '+all.length+' done';
+};
+list.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)ticks[id]=1;else delete ticks[id];save();render();});
+document.getElementById('reset').addEventListener('click',()=>{ticks={};save();render();});
+render();
+}
+</script>
+</body>
+</html>
