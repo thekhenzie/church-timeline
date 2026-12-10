@@ -73,6 +73,12 @@ h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
 .items label{cursor:pointer}
 .items .t{font-weight:700}
 .items .d{display:block;color:var(--soft);font-size:15px}
+.docs{grid-column:2;display:grid;gap:6px;margin-top:2px}
+.dr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.dn{min-width:12em;font-size:14px;font-weight:600}
+.pp{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 14px 4px 9px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;color:var(--soft);cursor:pointer}
+.items .pp input{width:18px;height:18px;margin:0}
+.pp:has(input:checked){border-color:var(--gold);background:var(--champ);color:var(--ink)}
 .items li.done .t{text-decoration:line-through;text-decoration-color:var(--gold);color:var(--soft)}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:9px;margin-left:6px;vertical-align:1px;white-space:nowrap}
 .tag.h{background:var(--ink);color:var(--bg)}
@@ -176,24 +182,24 @@ const phases=[
     {id:'book',t:'Date reserved: Fri 26 Feb 2027, 2:00 PM',d:'₱1,000 down payment made with the parish.',tag:['ok','Done'],done:true}]},
   {when:'By 19 Dec',sub:'This week or next · Christmas closures',end:D(12,19),items:[
     {id:'office',t:'Go to the parish office together',d:'Fill in the canonical forms. Hard deadline Sat 26 Dec (2 months before).',tag:['h','Deadline 26 Dec']},
-    {id:'bannsform',t:'Pick up two banns forms',d:'One for Khen, one for Tine, for your home parishes.'},
+    {id:'bannsform',t:'Pick up two banns forms',d:'One for Khen, one for Tine, for your home parishes.',docs:['']},
     {id:'dates',t:'Get dates for the interview, seminars and confession',d:'Catechetical seminar 8 AM–12 NN, Pre-Cana 8 AM–5 PM, confession 5 PM. Missing one without notice can cancel the wedding.'},
     {id:'askfull',t:'Ask when the full balance is due',d:'The form has a Full Payment line but no date.',tag:['a','Ask parish']},
     {id:'asklent',t:'Ask about Lent',d:'26 Feb is a Friday of Lent: how moderate must the flowers be, and is meat allowed at the reception (abstinence dispensation)?',tag:['a','Ask parish']},
-    {id:'bapt',t:'Request new Baptismal + Confirmation certificates',d:'From the church where each of you was baptised/confirmed, marked "For Marriage Purposes Only". Allow 1–3 weeks, longer if it is out of town.'},
-    {id:'psa',t:'Order PSA birth certificates + CENOMAR, plus a cedula',d:'For both of you. Online delivery (PSA Serbilis) takes several working days and is slower over Christmas; a walk-in at a PSA outlet with an online appointment is cheaper. The church and the license both need them. Get your cedula from the City Treasurer or your barangay.'},
-    {id:'photo',t:'2×2 ID photos, at least 3 copies each',d:'2 for the church and 1 for the marriage license. Taken within 6 months of the wedding.'}]},
+    {id:'bapt',t:'Request new Baptismal + Confirmation certificates',d:'From the church where each of you was baptised/confirmed, marked "For Marriage Purposes Only". Allow 1–3 weeks, longer if it is out of town.',docs:['Baptismal certificate','Confirmation certificate']},
+    {id:'psa',t:'Order PSA birth certificates + CENOMAR, plus a cedula',d:'For both of you. Online delivery (PSA Serbilis) takes several working days and is slower over Christmas; a walk-in at a PSA outlet with an online appointment is cheaper. The church and the license both need them. Get your cedula from the City Treasurer or your barangay.',docs:['PSA birth certificate','PSA CENOMAR','Cedula']},
+    {id:'photo',t:'2×2 ID photos, at least 3 copies each',d:'2 for the church and 1 for the marriage license. Taken within 6 months of the wedding.',docs:['']}]},
   {when:'Early – late Jan',sub:'Marriage license · about 11 days',end:D(1,29),items:[
     {id:'lic',t:'Apply for the marriage license (both of you, in person)',d:'Marikina City Civil Registry, Window 1 (if either of you lives in Marikina; otherwise your own city). Bring the filled-in application form in black ink, a valid ID, PSA birth certificate, PSA CENOMAR, cedula and one 2×2 photo each. Pay ₱100 form + ₱300 license at the Treasurer. You get a claim stub (release in about 11 days) and a referral to the ₱150 pre-marriage counseling at the City Health Office. Valid 120 days.'},
     {id:'pmc',t:'Attend pre-marriage counseling, then claim the license',d:'Both attend. Bring a photocopy of the certificate on your pick-up date; either one of you can claim it. Aim to have the license by late January.'}]},
   {when:'By Fri 8 Jan',sub:'Banns forms out',end:D(1,8),items:[
-    {id:'bannsdrop',t:'Drop the banns forms at your home parishes',d:'The parish covering where each of you lives now. Bring an ID and a baptismal copy just in case; there\'s usually a small fee.'}]},
+    {id:'bannsdrop',t:'Drop the banns forms at your home parishes',d:'The parish covering where each of you lives now. Bring an ID and a baptismal copy just in case; there\'s usually a small fee.',docs:['']}]},
   {when:'Sun 10 · 17 · 24 Jan',sub:'Three Sundays in a row',end:D(1,24),items:[
     {id:'banns',t:'Banns announced in both parishes',d:'Read at Mass or posted on the bulletin board.'}]},
   {when:'By Tue 26 Jan',sub:'1 month before',end:D(1,26),hard:true,items:[
     {id:'canon',t:'Canonical interview, 9:00 AM',d:'Both of you, at Our Lady of the Abandoned.',tag:['h','Deadline']}]},
   {when:'25 – 30 Jan',sub:'After the 3rd Sunday',end:D(1,30),items:[
-    {id:'bannscert',t:'Collect the banns certificates + permission',d:'Signed and sealed by each home parish.'}]},
+    {id:'bannscert',t:'Collect the banns certificates + permission',d:'Signed and sealed by each home parish.',docs:['']}]},
   {when:'January',sub:'Alongside the paperwork',end:D(1,31),items:[
     {id:'seminars',t:'Catechetical seminar, Pre-Cana seminar, confession',d:'On the dates the parish gives you.'},
     {id:'sponsors',t:'Final sponsors list with addresses',d:'Maximum of 8 pairs.'},
@@ -214,23 +220,46 @@ const KEY='ktChurchTimeline.v1';
 let ticks={};
 try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ticks={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
-const isDone=it=>it.done||!!ticks[it.id];
+const WHO=[['g','Groom'],['b','Bride']];
+const subs=it=>it.docs?it.docs.flatMap((_,i)=>WHO.map(([w])=>it.id+':'+i+':'+w)):[];
+const isDone=it=>it.done||(it.docs?subs(it).every(k=>ticks[k]):!!ticks[it.id]);
+const isPart=it=>!!it.docs&&!isDone(it)&&subs(it).some(k=>ticks[k]);
+/* ticks saved before the groom/bride split count as both done */
+phases.flatMap(p=>p.items).forEach(it=>{if(it.docs&&ticks[it.id]){subs(it).forEach(k=>ticks[k]=1);delete ticks[it.id];save();}});
+
+const esc=s=>s.replace(/"/g,'&quot;');
+const docRows=it=>'<div class="docs">'+it.docs.map((name,i)=>'<div class="dr">'+(name?'<span class="dn">'+name+'</span>':'')+
+  WHO.map(([w,lab])=>{const k=it.id+':'+i+':'+w;return '<label class="pp"><input type="checkbox" id="s-'+k+'" data-sub="'+k+'"'+(ticks[k]?' checked':'')+
+    ' aria-label="'+esc((name||it.t)+', '+lab)+'">'+lab+'</label>';}).join('')+'</div>').join('')+'</div>';
 
 const list=document.getElementById('list');
 const render=()=>{
+  const focus=document.activeElement&&document.activeElement.id;
   list.innerHTML=phases.map(p=>{
     const cls=['phase',p.end<today?'past':'',p.hard?'hard':'',p.big?'big':''].join(' ');
     return '<section class="'+cls+'"><div class="when">'+p.when+'<small>'+p.sub+'</small></div><ul class="items">'+
       p.items.map(it=>'<li class="'+(isDone(it)?'done':'')+'"><input type="checkbox" id="c-'+it.id+'" data-id="'+it.id+'"'+
         (isDone(it)?' checked':'')+(it.done?' disabled':'')+'><label for="c-'+it.id+'"><span class="t">'+it.t+'</span>'+
-        (it.tag?'<span class="tag '+it.tag[0]+'">'+it.tag[1]+'</span>':'')+'<span class="d">'+it.d+'</span></label></li>').join('')+
+        (it.tag?'<span class="tag '+it.tag[0]+'">'+it.tag[1]+'</span>':'')+'<span class="d">'+it.d+'</span></label>'+
+        (it.docs?docRows(it):'')+'</li>').join('')+
       '</ul></section>';
   }).join('');
+  phases.flatMap(p=>p.items).filter(isPart).forEach(it=>{document.getElementById('c-'+it.id).indeterminate=true;});
+  if(focus){const f=document.getElementById(focus);if(f)f.focus();}
   const all=phases.flatMap(p=>p.items),n=all.filter(isDone).length;
   document.getElementById('meter').style.width=(n/all.length*100)+'%';
   document.getElementById('progtxt').textContent=n+' of '+all.length+' done';
 };
-list.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)ticks[id]=1;else delete ticks[id];save();render();});
+const byId=Object.fromEntries(phases.flatMap(p=>p.items).map(it=>[it.id,it]));
+list.addEventListener('change',e=>{
+  const {id,sub}=e.target.dataset,on=e.target.checked;
+  if(sub){if(on)ticks[sub]=1;else delete ticks[sub];}
+  else if(id){const it=byId[id];
+    if(it.docs)subs(it).forEach(k=>{if(on)ticks[k]=1;else delete ticks[k];});
+    else if(on)ticks[id]=1;else delete ticks[id];}
+  else return;
+  save();render();
+});
 document.getElementById('reset').addEventListener('click',()=>{ticks={};save();render();});
 render();
 }
