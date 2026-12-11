@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Church Paperwork Timeline</title>
-<meta name="claude:search" content="A countdown timeline of the church paperwork for a Catholic wedding, from booking to the wedding day. A dusty-blue band marks deadlines, banns Sundays and the Lent season to scale, and a dated checklist below can be ticked off as each step is done. Also a wedding requirements schedule, pre-Cana planner or marriage paperwork tracker.">
+<meta name="claude:search" content="A countdown timeline of the church paperwork for a Catholic wedding, from booking to the wedding day. A dusty-blue band marks deadlines, banns Sundays and the Lent season to scale, and a dated checklist below can be ticked off as each step is done, with the ticks shared between everyone who can edit the page. Also a wedding requirements schedule, pre-Cana planner or marriage paperwork tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Mulish:wght@400;600;700&display=swap">
-<style>
+<style id="css">
 /* VOICE occasion, calm and formal: a couple's wedding paperwork, so few hues and air
    IDEA a parish wedding folder: the reservation slip with its dated checklist, tied with the wedding's dusty-blue ribbon
    PICTURE a true-scale band from Dec to Feb, with deadlines, banns Sundays, Lent in violet, today and the wedding day
@@ -87,6 +87,10 @@ h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
 .note{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
 .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:6px;padding:8px 14px;min-height:44px;cursor:pointer}
 .reset:hover{border-color:var(--ink);color:var(--ink)}
+.reset.arm{border-color:var(--red);color:var(--red)}
+.save{font-size:14px;color:var(--soft);white-space:nowrap}
+.save.warn{color:var(--red)}
+.items input:disabled{cursor:default}
 .reset:focus-visible,.items input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:600px){
 .count{text-align:left}
@@ -106,6 +110,7 @@ h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
 </style>
 </head>
 <body>
+<template id="page">
 <header class="band">
   <div class="wrap top">
     <div>
@@ -136,14 +141,18 @@ h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
       <div class="meter"><i id="meter"></i></div>
       <span id="progtxt">0 of 0 done</span>
       <button class="reset" id="reset" type="button">Clear ticks</button>
+      <span class="save" id="savest" role="status"></span>
     </div>
     <div id="list"></div>
-    <p class="note">Parish office: (02) 646-1781 · 0917 624 0037, JP Rizal St., Sta. Elena, Marikina. Only Khen or Tine can transact there (coordinators aren't allowed). The marriage license steps come from Marikina's 2022 Citizen's Charter, so fees may have changed since then. Ticks are saved in this browser only.</p>
+    <p class="note">Parish office: (02) 646-1781 · 0917 624 0037, JP Rizal St., Sta. Elena, Marikina. Only Khen or Tine can transact there (coordinators aren't allowed). The marriage license steps come from Marikina's 2022 Citizen's Charter, so fees may have changed since then. <span id="savenote">On the shared Claude page, ticks are saved for everyone who can edit it; anywhere else they're saved in this browser only.</span></p>
   </div>
 </main>
-
-<script>
+</template>
+<script type="application/json" id="state">{"v":1,"ticks":{}}</script>
+<script id="app">
 {
+/* the page is drawn from the template; the template, styles, saved ticks and this script are what get republished */
+document.body.prepend(document.getElementById('page').content.cloneNode(true));
 const D=(m,d)=>new Date(m===12?2026:2027,m-1,d);
 const START=D(12,1),END=D(2,28),WED=D(2,26);
 const DAY=864e5;
@@ -216,30 +225,80 @@ const phases=[
     {id:'wedding',t:'The wedding',d:'It starts exactly on schedule. Guests were asked to arrive 30 minutes early.'}]}
 ];
 
+/* Where ticks live:
+   shared  – on the Claude artifact page: ticks are written into this page's own HTML and republished, so every device and editor sees them
+   local   – opened anywhere else (a file, GitHub Pages): ticks stay in this browser, as before
+   ro      – on the artifact page without edit rights, or the save feature is unavailable: shows the shared ticks, saves nothing */
 const KEY='ktChurchTimeline.v1';
-let ticks={};
-try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ticks={}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}};
 const WHO=[['g','Groom'],['b','Bride']];
 const subs=it=>it.docs?it.docs.flatMap((_,i)=>WHO.map(([w])=>it.id+':'+i+':'+w)):[];
+let saved={};
+try{const s=JSON.parse(document.getElementById('state').textContent);if(s&&s.ticks&&typeof s.ticks==='object')saved=s.ticks;}catch(e){}
+const clean=o=>{const t={};Object.keys(o||{}).forEach(k=>{if(o[k])t[k]=1;});
+  /* ticks saved before the groom/bride split count as both done */
+  phases.flatMap(p=>p.items).forEach(it=>{if(it.docs&&t[it.id]){subs(it).forEach(k=>t[k]=1);delete t[it.id];}});return t;};
+const loadLocal=()=>{try{return clean(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return {}}};
+let ticks=clean(saved),mode='wait',art=null,dirty=false,timer=0,busy=false;
+
+const stEl=document.getElementById('savest'),noteEl=document.getElementById('savenote');
+const status=(t,warn)=>{stEl.textContent=t;stEl.classList.toggle('warn',!!warn);};
+
+/* rebuild the whole document from its parts, never from the live page */
+const S='<'+'/script>';
+const HEAD='<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Church Paperwork Timeline</title>\n'+
+  '<meta name="claude:search" content="'+document.querySelector('meta[name="claude:search"]').getAttribute('content').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'">\n'+
+  '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Mulish:wght@400;600;700&display=swap">\n';
+const CSS=document.getElementById('css').textContent,PAGE=document.getElementById('page').innerHTML,APP=document.getElementById('app').textContent;
+const build=()=>'<!DOCTYPE html>\n<html lang="en">\n<head>\n'+HEAD+'<style id="css">'+CSS+'</style>\n</head>\n<body>\n<template id="page">'+PAGE+'</template>\n'+
+  '<script type="application/json" id="state">'+JSON.stringify({v:1,ticks}).replace(/</g,'\\u003c')+S+'\n<script id="app">'+APP+S+'\n</body>\n</html>\n';
+
+const flush=async()=>{
+  if(mode!=='shared'||!dirty||busy)return;
+  busy=true;dirty=false;list.inert=true;status('Saving…');
+  try{await art.publish(build());status('Saved for everyone');}
+  catch(e){
+    const c=String((e&&(e.code||e.reason||e.message))||e);
+    if(/not_granted|not_writer/.test(c)){mode='ro';ticks=clean(saved);status('View only: ticks can\'t be changed from this account',true);render();}
+    else if(/conflict/.test(c))status('Someone else just saved; loading their ticks…',true);
+    else{dirty=true;status('Couldn\'t save. Tick or untick anything to try again.',true);}
+  }
+  finally{busy=false;list.inert=false;}
+};
+const save=()=>{
+  if(mode==='local'){try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}return;}
+  if(mode==='ro')return;
+  dirty=true;status(mode==='wait'?'Connecting, will save shortly…':'Saving…');
+  clearTimeout(timer);timer=setTimeout(flush,1200);
+};
+const goLocal=()=>{mode='local';ticks=loadLocal();noteEl.textContent='Ticks are saved in this browser only.';status('');render();};
+const start=()=>{
+  const c=window.claude;
+  if(!c||typeof c.use!=='function'){goLocal();return;}
+  noteEl.textContent='Ticks are saved into this page, so you and Tine see the same list on any device.';
+  status('Connecting…');
+  c.use('artifact').then(a=>{
+    if(!a){mode='ro';if(!dirty)ticks=clean(saved);dirty=false;status('Ticks can\'t be saved from this view',true);render();return;}
+    art=a;mode='shared';
+    if(dirty){status('Saving…');flush();}else status('');
+  },()=>{mode='ro';dirty=false;ticks=clean(saved);status('Ticks can\'t be saved from this view',true);render();});
+};
+
 const isDone=it=>it.done||(it.docs?subs(it).every(k=>ticks[k]):!!ticks[it.id]);
 const isPart=it=>!!it.docs&&!isDone(it)&&subs(it).some(k=>ticks[k]);
-/* ticks saved before the groom/bride split count as both done */
-phases.flatMap(p=>p.items).forEach(it=>{if(it.docs&&ticks[it.id]){subs(it).forEach(k=>ticks[k]=1);delete ticks[it.id];save();}});
 
 const esc=s=>s.replace(/"/g,'&quot;');
 const docRows=it=>'<div class="docs">'+it.docs.map((name,i)=>'<div class="dr">'+(name?'<span class="dn">'+name+'</span>':'')+
-  WHO.map(([w,lab])=>{const k=it.id+':'+i+':'+w;return '<label class="pp"><input type="checkbox" id="s-'+k+'" data-sub="'+k+'"'+(ticks[k]?' checked':'')+
+  WHO.map(([w,lab])=>{const k=it.id+':'+i+':'+w;return '<label class="pp"><input type="checkbox" id="s-'+k+'" data-sub="'+k+'"'+(ticks[k]?' checked':'')+(mode==='ro'?' disabled':'')+
     ' aria-label="'+esc((name||it.t)+', '+lab)+'">'+lab+'</label>';}).join('')+'</div>').join('')+'</div>';
 
-const list=document.getElementById('list');
+const list=document.getElementById('list'),resetBtn=document.getElementById('reset');
 const render=()=>{
   const focus=document.activeElement&&document.activeElement.id;
   list.innerHTML=phases.map(p=>{
     const cls=['phase',p.end<today?'past':'',p.hard?'hard':'',p.big?'big':''].join(' ');
     return '<section class="'+cls+'"><div class="when">'+p.when+'<small>'+p.sub+'</small></div><ul class="items">'+
       p.items.map(it=>'<li class="'+(isDone(it)?'done':'')+'"><input type="checkbox" id="c-'+it.id+'" data-id="'+it.id+'"'+
-        (isDone(it)?' checked':'')+(it.done?' disabled':'')+'><label for="c-'+it.id+'"><span class="t">'+it.t+'</span>'+
+        (isDone(it)?' checked':'')+(it.done||mode==='ro'?' disabled':'')+'><label for="c-'+it.id+'"><span class="t">'+it.t+'</span>'+
         (it.tag?'<span class="tag '+it.tag[0]+'">'+it.tag[1]+'</span>':'')+'<span class="d">'+it.d+'</span></label>'+
         (it.docs?docRows(it):'')+'</li>').join('')+
       '</ul></section>';
@@ -249,6 +308,7 @@ const render=()=>{
   const all=phases.flatMap(p=>p.items),n=all.filter(isDone).length;
   document.getElementById('meter').style.width=(n/all.length*100)+'%';
   document.getElementById('progtxt').textContent=n+' of '+all.length+' done';
+  resetBtn.hidden=mode==='ro';
 };
 const byId=Object.fromEntries(phases.flatMap(p=>p.items).map(it=>[it.id,it]));
 list.addEventListener('change',e=>{
@@ -258,10 +318,22 @@ list.addEventListener('change',e=>{
     if(it.docs)subs(it).forEach(k=>{if(on)ticks[k]=1;else delete ticks[k];});
     else if(on)ticks[id]=1;else delete ticks[id];}
   else return;
+  if(mode==='ro'){render();return;}
   save();render();
 });
-document.getElementById('reset').addEventListener('click',()=>{ticks={};save();render();});
+/* clearing is two clicks: on the shared page it clears the list for both of you */
+let armT=0;
+resetBtn.addEventListener('click',()=>{
+  if(!resetBtn.classList.contains('arm')){
+    resetBtn.classList.add('arm');resetBtn.textContent=mode==='local'?'Click again to clear':'Click again to clear for both of you';
+    clearTimeout(armT);armT=setTimeout(()=>{resetBtn.classList.remove('arm');resetBtn.textContent='Clear ticks';},4000);return;}
+  clearTimeout(armT);resetBtn.classList.remove('arm');resetBtn.textContent='Clear ticks';
+  ticks={};save();render();
+});
 render();
+if(window.claude)start();
+else if(document.readyState==='complete')setTimeout(start,0);
+else window.addEventListener('load',start,{once:true});
 }
 </script>
 </body>
